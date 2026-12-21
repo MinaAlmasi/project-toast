@@ -29,8 +29,14 @@ function Toast({ id, variant, children}) {
       </div>
       <p className={styles.content}>
         {children}
+        <VisuallyHidden>{variant} -</VisuallyHidden>
       </p>
-      <button className={styles.closeButton} onClick={() => dismissToast(id)} aria-label='Dismiss Message' aria-live="off">
+      <button 
+        className={styles.closeButton} 
+        onClick={() => dismissToast(id)} 
+        aria-label='Dismiss Message' 
+        aria-live="off"
+      >
         <X size={24} />
       </button>
     </div>

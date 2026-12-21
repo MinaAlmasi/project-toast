@@ -9,13 +9,15 @@ function ToastShelf({}) {
   const { toasts } = React.useContext(ToastContext);
 
   return (
-    <ol className={styles.wrapper} aria-label='Notification' aria-live="polite" role='region'>
+    <ol 
+        className={styles.wrapper} 
+        aria-label='Notification' 
+        aria-live="polite" // wait until the screenreader has finished what it currently does - if assertive, it will interrupt when anything else pops up
+        role='region'
+      >
       {toasts.map((toast) => (
         <li key={toast.id} className={styles.toastWrapper}>
         <Toast id={toast.id} variant={toast.variant}>
-          <VisuallyHidden>
-            `${toast.variant} - {toast.message}`
-          </VisuallyHidden>
           {toast.message}
           </Toast>
         </li>))}
