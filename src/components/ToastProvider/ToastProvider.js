@@ -16,6 +16,22 @@ function ToastProvider({ children }) {
     },
   ]);
 
+  // disable all  toast with esc
+  React.useEffect(() => {
+      // effect logic 
+      function handleKeyDown(event) {
+      if (event.code == "Escape") {
+        setToasts([]);}
+      };
+
+
+      window.addEventListener("keydown", handleKeyDown);
+      // cleanup 
+      return () => {
+        window.removeEventListener("keydown", handleKeyDown);
+      };
+  }, []);
+
   function createToast(message, variant) {
     // define new toast
     const newToast = {
