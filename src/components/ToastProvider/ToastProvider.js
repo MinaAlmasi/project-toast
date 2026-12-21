@@ -1,5 +1,5 @@
 import React from 'react';
-
+import useEscapeKey from '../../hooks/useEscapeKey';
 export const ToastContext = React.createContext();
 
 function ToastProvider({ children }) {
@@ -17,20 +17,9 @@ function ToastProvider({ children }) {
   ]);
 
   // disable all  toast with esc
-  React.useEffect(() => {
-      // effect logic 
-      function handleKeyDown(event) {
-      if (event.code == "Escape") {
-        setToasts([]);}
-      };
-
-
-      window.addEventListener("keydown", handleKeyDown);
-      // cleanup 
-      return () => {
-        window.removeEventListener("keydown", handleKeyDown);
-      };
-  }, []);
+  useEscapeKey(() => {
+    setToasts([]);
+  });
 
   function createToast(message, variant) {
     // define new toast
