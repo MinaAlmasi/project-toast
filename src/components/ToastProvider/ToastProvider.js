@@ -17,9 +17,11 @@ function ToastProvider({ children }) {
   ]);
 
   // disable all  toast with esc
-  useEscapeKey(() => {
+  const handleEscape = React.useCallback(() => {
     setToasts([]);
-  });
+  }, []);
+
+  useEscapeKey(handleEscape)
 
   function createToast(message, variant) {
     // define new toast
