@@ -8,7 +8,6 @@ import {
 } from 'react-feather';
 
 import { ToastContext } from '../ToastProvider';
-import VisuallyHidden from '../VisuallyHidden';
 
 import styles from './Toast.module.css';
 
@@ -33,7 +32,6 @@ function Toast({ id, variant, children}) {
       </p>
       <button className={styles.closeButton} onClick={() => dismissToast(id)} aria-label='Dismiss Message' aria-live="off">
         <X size={24} />
-        <VisuallyHidden>Dismiss message</VisuallyHidden>
       </button>
     </div>
   );
