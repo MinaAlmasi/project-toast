@@ -1,5 +1,5 @@
 import React from 'react';
-import useEscapeKey from '../../hooks/useEscapeKey';
+import useEscapeKey from '../../hooks/use-escape-key';
 export const ToastContext = React.createContext();
 
 function ToastProvider({ children }) {
@@ -16,7 +16,8 @@ function ToastProvider({ children }) {
     },
   ]);
 
-  // disable all  toast with esc
+  // disable all  toast with esc 
+  // memoization with usecallback
   const handleEscape = React.useCallback(() => {
     setToasts([]);
   }, []);
